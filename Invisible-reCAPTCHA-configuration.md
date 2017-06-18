@@ -19,3 +19,6 @@ INVISIBLE_RECAPTCHA_DEBUG=false
 ## reCAPTCHA rendering on the registration screen
 
 <img width="601" alt="laravel-boilerplate-recaptcha-03" src="https://user-images.githubusercontent.com/1361258/27258987-cb06fcbe-5408-11e7-90ca-0950374a4bdf.png">
+
+## Links
+* Invisible reCAPTCHA Integration With Laravel - https://laravel-news.com/invisible-recaptcha-integration-with-laravel
