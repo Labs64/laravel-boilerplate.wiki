@@ -17,3 +17,17 @@ After you've logged in to NetLicensing Management Console you'll need to create 
 ## Verify license templates
 
 <img width="996" alt="laravel-boilerplate-nlic-04-license-templates" src="https://user-images.githubusercontent.com/1361258/27260148-b511ace4-5424-11e7-9b3a-37cd708e79fb.png">
+
+## Configure NetLicensing properties
+
+Open and edit `.env` file. Provide NetLicensing connection parameters (e.g. `Username`, `Password`, `APIKey`, `SecurityMode`) and created Product and Product Module identifiers.
+
+```
+# Labs64 NetLicensing
+LABS64_NETLICENSING_USERNAME=demo
+LABS64_NETLICENSING_PASSWORD=demo
+LABS64_NETLICENSING_APIKEY=
+LABS64_NETLICENSING_SECURITY_MODE=BASIC_AUTH
+LABS64_NETLICENSING_PRODUCT_NUMBER=LB-DEMO
+LABS64_NETLICENSING_PRODUCT_MODULE_NUMBER=LB-SUBSCRIPTION-PLAN
+```
