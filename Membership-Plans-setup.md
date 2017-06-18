@@ -30,11 +30,17 @@ Consider following license template attributes:
 
 ## Verify license templates
 
+A defined set of available _License Templates_ might be looking as follows:
+- 1 day (this will be assigned as a default license after _Licensee_ creation)
+- 1 week
+- 1 month
+- 1 year
+
 <img width="996" alt="laravel-boilerplate-nlic-04-license-templates" src="https://user-images.githubusercontent.com/1361258/27260148-b511ace4-5424-11e7-9b3a-37cd708e79fb.png">
 
 ## Configure NetLicensing properties
 
-Open and edit `.env` file. Provide NetLicensing connection parameters (e.g. `Username`, `Password`, `APIKey`, `SecurityMode`) and created Product and Product Module identifiers.
+Open and edit `.env` file. Provide NetLicensing connection parameters (e.g. `Username`, `Password`, `APIKey`, `SecurityMode`) as well as created _Product_ and _Product Module_ identifiers.
 
 ```
 # Labs64 NetLicensing
