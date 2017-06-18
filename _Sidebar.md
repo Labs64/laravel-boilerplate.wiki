@@ -1,3 +1,3 @@
 * [[How To's|Home]]
-  * [[Membership plans|Home]]
+  * [[Membership Plans|Membership-Plans-setup]]
   * [[Invisible reCAPTCHA|Invisible-reCAPTCHA-configuration]]
