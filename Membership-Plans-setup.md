@@ -1,16 +1,30 @@
-To access the NetLicensing Management Console you will need a NetLicensing vendor account. If you do not have one already, [signup here](https://go.netlicensing.io/console/v2/content/register.xhtml).
+To access the NetLicensing Management Console you will need a NetLicensing vendor account. If you do not have one already, [signup here](https://go.netlicensing.io/console/v2/content/register.xhtml) or use `demo:demo` account for testing purposes.
 
 After you've logged in to NetLicensing Management Console you'll need to create a _Product_, _Product Module_ and _License Template(-s)_.
 
 ## Create product
 
+Consider following product attributes:
+- _Number_ will be used to identify product at `LABS64_NETLICENSING_PRODUCT_NUMBER` (see below)
+- _Auto-create Licensee_ set to `true`
+
 <img width="576" alt="laravel-boilerplate-nlic-01-product" src="https://user-images.githubusercontent.com/1361258/27259270-fd09d640-540e-11e7-8990-5a18aaa5e923.png">
 
 ## Create product module
 
+Consider following product module attributes:
+- _Number_ will be used to identify product module at `LABS64_NETLICENSING_PRODUCT_MODULE_NUMBER ` (see below)
+- _Product Number_ set to defined above product number
+- _Licensing Model_ set to `Subscription`
+
 <img width="473" alt="laravel-boilerplate-nlic-02-productmodule" src="https://user-images.githubusercontent.com/1361258/27259269-fd0957e2-540e-11e7-86de-7d8f7941d42b.png">
 
-## Create license templates
+## Create license template(-s)
+
+Consider following license template attributes:
+- _Product Module Number_ set to defined above product module number
+- _License Type_ set to `TimeVolume`
+- Set _Automatic_ and _Hidden Template_ to `true` is you want to define default (auto-assigned licenses; e.g. 1 day)
 
 <img width="495" alt="laravel-boilerplate-nlic-03-license-template" src="https://user-images.githubusercontent.com/1361258/27259268-fd094b94-540e-11e7-868e-6cb60fd5a918.png">
 
