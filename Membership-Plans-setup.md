@@ -51,3 +51,29 @@ LABS64_NETLICENSING_SECURITY_MODE=BASIC_AUTH
 LABS64_NETLICENSING_PRODUCT_NUMBER=LB-DEMO
 LABS64_NETLICENSING_PRODUCT_MODULE_NUMBER=LB-SUBSCRIPTION-PLAN
 ```
+
+## Source code examples
+
+To protect the pages, use middleware `"protection: {product-module-number}, {failed-route-name}"`
+where:
+- `{product-module-number}` - the product module number created at NetLicensing
+- `{failed-route-name}` - the name of the route to handle non-authorized access.
+
+```php
+// Example
+Route::get('foo-path', 'FooController@index')->middleware('protection:foo-product-module-number, foo.path.access_denied');
+Route::get('boo-path/access-denied','FooController@accessDenied')->name('boo.path.access_denied');
+```
+
+To protect content of the page, use blade directive `"protection"`.
+
+```blade
+// Example
+@protection(foo-product-module-number-1)
+    Access granted to foo-product-module-number-1
+@elseifprotection(foo-product-module-number-2)
+    Access granted to foo-product-module-number-2
+@elseprotection
+    Access denied
+@endprotection
+```
