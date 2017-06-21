@@ -61,7 +61,7 @@ where:
 
 ```php
 // Example
-Route::get('foo-path', 'FooController@index')->middleware('protection:foo-product-module-number, foo.path.access_denied');
+Route::get('foo-path', 'FooController@index')->middleware('protection:foo-product-module-number, boo.path.access_denied');
 Route::get('boo-path/access-denied','FooController@accessDenied')->name('boo.path.access_denied');
 ```
 
