@@ -26,6 +26,6 @@ LABS64_NETLICENSING_PRODUCT_MODULE_NUMBER=LB-SUBSCRIPTION-PLAN
 
 #### How to get NetLicensing API Key
 
-Value for the LABS64_NETLICENSING_APIKEY
+Correct value for the `LABS64_NETLICENSING_APIKEY` can be obtained from NetLicensing [API Access](https://go.netlicensing.io/console/v2/content/vendor/apiaccess.xhtml) page.
 
 ![How to get NetLicensing API Key](https://user-images.githubusercontent.com/1361258/31813601-49cca032-b587-11e7-8f5f-98b0a93e0f31.png)
