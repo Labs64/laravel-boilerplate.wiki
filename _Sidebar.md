@@ -3,3 +3,4 @@
   * [[Invisible reCAPTCHA|Invisible-reCAPTCHA-configuration]]
   * [[Docker useful commands|Docker-useful-commands]]
 * Troubleshooting
+  * [[NetLicensing Connection Error|NetLicensing-connection-error]]
