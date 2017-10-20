@@ -9,4 +9,16 @@ Management of the membership plans in Laravel Boilerplate is done using Labs64 N
 
 Valid configuration of NetLicensing connection attributes is necessary in that case.
 
-Please make sure, that latest version of .env.example is copied as .env and following attributes are filled with the correct values.
+Please make sure, that latest version of `.env.example` is copied as `.env` and following attributes are filled with the correct values:
+```
+# Labs64 NetLicensing
+LABS64_NETLICENSING_USERNAME=demo
+LABS64_NETLICENSING_PASSWORD=demo
+# obtained via https://go.netlicensing.io/console/v2/content/vendor/apiaccess.xhtml
+LABS64_NETLICENSING_APIKEY=15542083-93d6-46d8-9955-d74d50eb99a1
+LABS64_NETLICENSING_SECURITY_MODE=APIKEY
+# Demo product
+LABS64_NETLICENSING_PRODUCT_NUMBER=LB-DEMO
+# Demo product module
+LABS64_NETLICENSING_PRODUCT_MODULE_NUMBER=LB-SUBSCRIPTION-PLAN
+```
