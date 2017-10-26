@@ -1,6 +1,9 @@
 ### Error
 
-`NetLicensing\RestException Missing parameter "apiKey"`
+```
+NetLicensing\RestException
+Missing parameter "apiKey"
+```
 
 ### Issue
 Membership cannot be validated or membership page cannot be accessed.
