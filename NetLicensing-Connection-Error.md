@@ -4,7 +4,7 @@
 NetLicensing\RestException
 Missing parameter "username"
   or
-Missing parameter "password
+Missing parameter "password"
   or
 Missing parameter "apiKey"
   or
