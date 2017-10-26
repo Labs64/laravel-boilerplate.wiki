@@ -2,7 +2,15 @@
 
 ```
 NetLicensing\RestException
+Missing parameter "username"
+  or
+Missing parameter "password
+  or
 Missing parameter "apiKey"
+  or
+Unknown security mode
+  or
+Unsupported response status code 401: Unauthorized
 ```
 
 ### Issue
