@@ -1,3 +1,7 @@
+### Error
+
+`NetLicensing\RestException Missing parameter "apiKey"`
+
 ### Issue
 Membership cannot be validated or membership page cannot be accessed.
 Request to the NetLicensing is resulting in `401 Unauthorized Error`
