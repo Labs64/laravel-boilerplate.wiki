@@ -1,79 +1,83 @@
-To access the NetLicensing Management Console you will need a NetLicensing vendor account. If you do not have one already, [signup here](https://go.netlicensing.io/console/v2/content/register.xhtml) or use `demo:demo` account for testing purposes.
+Membership plans use [Labs64 NetLicensing](https://netlicensing.io). `.env.example` points to a demo product, so you can try the membership page at `/membership` straight away. For your own application, set up your own product as described here.
 
-After you've logged in to NetLicensing Management Console you'll need to create a _Product_, _Product Module_ and _License Template(-s)_.
+You need a NetLicensing account. Sign up and manage products in the [NetLicensing console](https://ui.netlicensing.io).
 
-## Create product
+## 1. Create a product
 
-Consider following product attributes:
-- _Number_ will be used to identify product at `LABS64_NETLICENSING_PRODUCT_NUMBER` (see below)
-- _Auto-create Licensee_ set to `true`
+* Note its **number**. It goes into `NETLICENSING_PRODUCT_NUMBER`.
+* Switch on **licensee auto-create** (`licenseeAutoCreate`), so that a customer is created the first time a user is checked.
 
-<img width="576" alt="laravel-boilerplate-nlic-01-product" src="https://user-images.githubusercontent.com/1361258/27259270-fd09d640-540e-11e7-8990-5a18aaa5e923.png">
+The application identifies a user to NetLicensing by email address (licensee number) and name. You can change this under `defaults.licensee` in `config/protection.php`.
 
-## Create product module
+## 2. Create a product module
 
-Consider following product module attributes:
-- _Number_ will be used to identify product module at `LABS64_NETLICENSING_PRODUCT_MODULE_NUMBER ` (see below)
-- _Product Number_ set to defined above product number
-- _Licensing Model_ set to `Subscription`
+* Add it to your product.
+* Choose the **Subscription** licensing model.
+* Note its **number**. It goes into `NETLICENSING_PRODUCT_MODULE_NUMBER`.
 
-<img width="473" alt="laravel-boilerplate-nlic-02-productmodule" src="https://user-images.githubusercontent.com/1361258/27259269-fd0957e2-540e-11e7-86de-7d8f7941d42b.png">
+## 3. Create license templates
 
-## Create license template(-s)
+Add one [TIMEVOLUME license template](https://netlicensing.io/wiki/license-template-services) per plan, with a period and a price. For example 1 week, 1 month and 1 year.
 
-Consider following license template attributes:
-- _Product Module Number_ set to defined above product module number
-- _License Type_ set to `TimeVolume`
-- Set _Automatic_ and _Hidden Template_ to `true` is you want to define default (auto-assigned licenses; e.g. 1 day)
+* **Automatic**: every new customer gets a license from this template. With price 0 it works as a free trial, for example 1 day.
+* **Hidden**: the template is not offered for purchase in the NetLicensing Shop.
 
-<img width="495" alt="laravel-boilerplate-nlic-03-license-template" src="https://user-images.githubusercontent.com/1361258/27259268-fd094b94-540e-11e7-868e-6cb60fd5a918.png">
+## 4. Configure the application
 
-## Verify license templates
+```dotenv
+NETLICENSING_SECURITY_MODE=APIKEY
+NETLICENSING_APIKEY=your-api-key
 
-A defined set of available _License Templates_ might be looking as follows:
-- 1 day (this will be assigned as a default license after _Licensee_ creation)
-- 1 week
-- 1 month
-- 1 year
+# only for NETLICENSING_SECURITY_MODE=BASIC_AUTH
+NETLICENSING_USERNAME=
+NETLICENSING_PASSWORD=
 
-<img width="996" alt="laravel-boilerplate-nlic-04-license-templates" src="https://user-images.githubusercontent.com/1361258/27260148-b511ace4-5424-11e7-9b3a-37cd708e79fb.png">
-
-## Configure NetLicensing properties
-
-Open and edit `.env` file. Provide NetLicensing connection parameters (e.g. `Username`, `Password`, `APIKey`, `SecurityMode`) as well as created _Product_ and _Product Module_ identifiers.
-
-```
-# Labs64 NetLicensing
-LABS64_NETLICENSING_USERNAME=demo
-LABS64_NETLICENSING_PASSWORD=demo
-LABS64_NETLICENSING_APIKEY=
-LABS64_NETLICENSING_SECURITY_MODE=BASIC_AUTH
-LABS64_NETLICENSING_PRODUCT_NUMBER=LB-DEMO
-LABS64_NETLICENSING_PRODUCT_MODULE_NUMBER=LB-SUBSCRIPTION-PLAN
+NETLICENSING_PRODUCT_NUMBER=your-product-number
+NETLICENSING_PRODUCT_MODULE_NUMBER=your-module-number
 ```
 
-## Source code examples
+You get an API key in the [console](https://ui.netlicensing.io/#/settings). See [NetLicensing security](https://netlicensing.io/wiki/security).
 
-To protect the pages, use middleware `"protection: {product-module-number}, {failed-route-name}"`
-where:
-- `{product-module-number}` - the product module number created at NetLicensing
-- `{failed-route-name}` - the name of the route to handle non-authorized access.
+The optional `NETLICENSING_SHOP_SUCCESS_URL`, `NETLICENSING_SHOP_CANCEL_URL` and matching `..._TITLE` settings control the return links of the shop.
+
+## Protect a route
+
+```text
+protection:{product-module-number},{failed-route-name}
+```
+
+Don't put a space after the comma.
 
 ```php
-// Example
-Route::get('foo-path', 'FooController@index')->middleware('protection:foo-product-module-number, boo.path.access_denied');
-Route::get('boo-path/access-denied','FooController@accessDenied')->name('boo.path.access_denied');
+Route::get('reports', [ReportController::class, 'index'])
+    ->middleware('protection:MY-MODULE,reports.denied');
+
+Route::get('reports/access-denied', [ReportController::class, 'denied'])
+    ->middleware('auth')
+    ->name('reports.denied');
 ```
 
-To protect content of the page, use blade directive `"protection"`.
+Guests are sent to the login page. Users without a license are sent to the failed route, with `dest` and `product_module_number` in the query string.
+
+## Protect part of a page
 
 ```blade
-// Example
-@protection(foo-product-module-number-1)
-    Access granted to foo-product-module-number-1
-@elseifprotection(foo-product-module-number-2)
-    Access granted to foo-product-module-number-2
-@elseprotection
+@protection('MODULE-A')
+    Content for module A
+@elseprotection('MODULE-B')
+    Content for module B
+@else
     Access denied
 @endprotection
 ```
+
+Nothing is licensed for guests.
+
+## Good to know
+
+* **Administrators always have access.** Test your plans with a normal user. The exempt roles are `except_roles` in `config/protection.php`.
+* **Results are cached** per user for the time NetLicensing returns. The shop's return link clears the cache. To clear it yourself, send the signed-in user to the `protection.membership.clear_validation_cache` route.
+* **A failed check blocks access.** If NetLicensing returns an error or can't be reached, the request ends in an error page. Cached results keep working until they expire. Earlier versions of `app/Http/Middleware/Protection.php` let such requests through, so update that file if yours does.
+* Administrators can see the cached results under **Permissions** (`/admin/permissions`).
+
+If something fails, see [NetLicensing connection error](NetLicensing-Connection-Error).
