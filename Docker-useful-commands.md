@@ -36,15 +36,9 @@ docker compose exec -T mysql sh -c 'mariadb -u root -p"$MARIADB_ROOT_PASSWORD" "
 
 ## Start over
 
-Delete this project's containers **and its database**:
+`make clean` deletes this project's containers, **its database**, installed dependencies and built files. Then run `make setup`.
 
-```bash
-docker compose -f docker-compose.yml -f docker-compose.utils.yml down -v
-```
-
-Then run `make setup`.
-
-To also remove installed dependencies and built files, run `./dockerfiles/bin/prj-clean.sh`.
+To delete only the containers and the database, run `docker compose down -v`.
 
 ## Free disk space
 
