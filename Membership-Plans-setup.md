@@ -78,6 +78,8 @@ Nothing is licensed for guests.
 * **Administrators always have access.** Test your plans with a normal user. The exempt roles are `except_roles` in `config/protection.php`.
 * **Results are cached** per user for the time NetLicensing returns. The shop's return link clears the cache. To clear it yourself, send the signed-in user to the `protection.membership.clear_validation_cache` route.
 * **A failed check blocks access.** If NetLicensing returns an error or can't be reached, the request ends in an error page. Cached results keep working until they expire. Earlier versions of `app/Http/Middleware/Protection.php` let such requests through, so update that file if yours does.
+* **On `localhost` the shop has no link back.** NetLicensing refuses return addresses on your own machine, so the application leaves them out. After a test purchase, the old result stays cached until it expires. To check again sooner, sign in and open `/membership/clear-cache`. On a public address the return link works.
+* If no shop link can be created, the membership page says that the shop is unavailable, and the error is logged. Access stays closed.
 * Administrators can see the cached results under **Permissions** (`/admin/permissions`).
 
 If something fails, see [NetLicensing connection error](NetLicensing-Connection-Error).
