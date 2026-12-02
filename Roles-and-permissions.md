@@ -12,12 +12,29 @@ To make someone an administrator from the command line:
 php artisan app:make-admin you@example.com
 ```
 
+## Areas: what users see
+
+Every signed-in user works in the same application: a sidebar with a *Workspace* of areas, and a home page with a card for each area, their plan and the security of their account. Administrators land on the dashboard instead, and see the *Administration* groups too, as does every role with `admin.access`.
+
+An area is a page that asks for a permission. A user sees it, in the sidebar and on Home, only when one of their roles has that permission, so you decide who sees what under **Permissions**, where the areas come first.
+
+**Announcements** is the example: administrators write them under *Administration › Announcements* (`announcements.manage`), and roles with `announcements.view` read them. A new installation gives `announcements.view` to the default role.
+
+To add an area, such as reports:
+
+1. Add `reports.view` to `list` and to `areas` in `config/permissions.php`, with its description in `lang/en.json`.
+2. Give the route the permission: `Route::get('reports', ReportController::class)->middleware(['auth', 'can:reports.view'])->name('reports');`
+3. Add it to the `workspace` group in `config/menu.php`, with a `description` for its card on Home: `['label' => '...', 'route' => 'reports', 'icon' => 'logs', 'can' => 'reports.view', 'description' => '...']`.
+4. Tick it for the roles that may use it.
+
 ## The permissions
 
 They are listed in `config/permissions.php`:
 
 | Permission | Lets a role |
 | --- | --- |
+| `announcements.view` | read the announcements (an area) |
+| `announcements.manage` | write announcements in the admin area |
 | `admin.access` | enter the admin area and see the dashboard. Every other admin permission needs it too |
 | `users.manage` | list, invite, edit, delete and restore users |
 | `roles.manage` | manage roles and tick their permissions |

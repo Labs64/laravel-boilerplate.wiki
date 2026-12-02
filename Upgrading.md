@@ -9,6 +9,16 @@ npm ci && npm run build
 php artisan app:doctor
 ```
 
+## December 2026: home page, areas and a shell for everyone
+
+Run `php artisan migrate`: it adds the `announcements` table and gives `announcements.view` to the default role.
+
+* Users land on `/home` after signing in, not on `/membership`. `/` sends signed-in users there.
+* Every signed-in page uses the application shell. `resources/views/admin/layouts/admin.blade.php` moved to `resources/views/layouts/shell.blade.php` and now only extends it; pages of your own that extend either keep working. User pages that extended `layouts.welcome` can extend `layouts.shell` to get the sidebar.
+* `config/menu.php` starts with a `workspace` group for every user; the administration groups have `'can' => 'admin.access'`. A group of your own without `can` is now shown to every signed-in user, so give admin groups that permission.
+* `/membership` shows every user their plan, whether or not it is valid, instead of redirecting. Use `/member/example` as the example of a page behind a licence.
+* The log chart of the dashboard needs `logs.view`.
+
 ## December 2026: review fixes
 
 No migration. Read these if you changed the affected code.
