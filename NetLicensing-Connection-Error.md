@@ -53,7 +53,8 @@ Access stays blocked whenever the license check fails.
 | --- | --- |
 | `Missing parameter "username"` although you use an API key | The spelling of `NETLICENSING_SECURITY_MODE`. Allowed values are `APIKEY` and `BASIC_AUTH` |
 | `Unsupported response status code 0` | The server can't reach NetLicensing: network, DNS, proxy or firewall |
-| `Unsupported response status code 403` | Whether your API key may perform the action. When creating a shop link, a return address on `localhost` or `127.0.0.1` is also refused. Current versions leave such addresses out, so [update](https://github.com/Labs64/laravel-boilerplate) if you see this on your own machine |
+| `Unsupported response status code 403` | Whether your API key may perform the action. When creating a shop link, a return address that contains `localhost` or an IP address is also refused. Current versions send a local address through `localtest.me`, so [update](https://github.com/Labs64/laravel-boilerplate) if you see this on your own machine |
+| The shop's return link opens an error page on your machine | Your router blocks `localtest.me`. Add `127.0.0.1 localtest.me` to `/etc/hosts` |
 | `Unsupported response status code` with another number | The text after the number, and your product settings |
 
 ## No error, but everyone gets in
