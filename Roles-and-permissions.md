@@ -14,7 +14,7 @@ php artisan app:make-admin you@example.com
 
 ## Areas: what users see
 
-Every signed-in user works in the same application: a sidebar with a *Workspace* of areas, and a home page with a card for each area, their plan and the security of their account. Administrators land on the dashboard instead, and see the *Administration* groups too, as does every role with `admin.access`.
+Every signed-in user works in the same application: a sidebar with a *Workspace* of areas, and a home page with a card for each area, their plan and the security of their account. Administrators land on the dashboard instead. Every role with an administration permission sees the *Administration* groups too, with only the screens its permissions open.
 
 An area is a page that asks for a permission. A user sees it, in the sidebar and on Home, only when one of their roles has that permission, so you decide who sees what under **Permissions**, where the areas come first.
 
@@ -35,14 +35,14 @@ They are listed in `config/permissions.php`:
 | --- | --- |
 | `announcements.view` | read the announcements (an area) |
 | `announcements.manage` | write announcements in the admin area |
-| `admin.access` | enter the admin area and see the dashboard. Every other admin permission needs it too |
+| `admin.access` | see the admin dashboard |
 | `users.manage` | list, invite, edit, delete and restore users |
 | `roles.manage` | manage roles and tick their permissions |
 | `membership.manage` | see the licence of each user and check it again |
 | `logs.view` | open the log viewer |
 | `activity.view` | read the activity log |
 
-For example, a support team could get a role with `admin.access` and `users.manage`: they can help users, but can't change roles or read the logs.
+Any administration permission lets a role into the admin area, where it sees only the screens its permissions open; tick `admin.access` too if it should see the dashboard. For example, a role with only `announcements.manage` lets editors write announcements, and nothing else; a support team with `users.manage` can help users, but can't change roles or read the logs.
 
 ## Delegating safely
 
@@ -56,7 +56,7 @@ Each of these rules has a test in `tests/Feature/PermissionsTest.php`.
 
 ## A second factor for the admin area
 
-With `REQUIRE_TWO_FACTOR_FOR_ADMINISTRATORS=true`, everyone with `admin.access` enters the admin area only with two-factor authentication turned on, or in a session they signed in to with a passkey. Without it, they are sent to their account page to set it up. API tokens with admin abilities follow the same rule.
+With `REQUIRE_TWO_FACTOR_FOR_ADMINISTRATORS=true`, everyone with an administration permission enters the admin area only with two-factor authentication turned on, or in a session they signed in to with a passkey. Without it, they are sent to their account page to set it up. API tokens with admin abilities follow the same rule.
 
 ## Add a permission of your own
 
@@ -65,7 +65,7 @@ With `REQUIRE_TWO_FACTOR_FOR_ADMINISTRATORS=true`, everyone with `admin.access` 
 1. Add it to `config/permissions.php`, and its description to `lang/en.json`.
 2. Ask for it: `can:products.manage` on a route, `'can' => 'products.manage'` on a menu entry in `config/menu.php`, `@can('products.manage')` in Blade, or `$user->hasPermission('products.manage')` in code.
 
-Admin routes go in the `admin` middleware group *and* ask for their permission. Without the permission, any role with `admin.access` could open the screen; `tests/Unit/ConventionsTest.php` fails when a screen forgets it.
+Admin routes go in the `admin` middleware group *and* ask for their permission. Without it, any role with any administration permission could open the screen; `tests/Unit/ConventionsTest.php` fails when a screen forgets it.
 
 ## Sign in as a user
 

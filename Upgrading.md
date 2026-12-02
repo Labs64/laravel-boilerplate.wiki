@@ -18,6 +18,7 @@ Run `php artisan migrate`: it adds the `announcements` table and gives `announce
 * `config/menu.php` starts with a `workspace` group for every user; the administration groups have `'can' => 'admin.access'`. A group of your own without `can` is now shown to every signed-in user, so give admin groups that permission.
 * `/membership` shows every user their plan, whether or not it is valid, instead of redirecting. Use `/member/example` as the example of a page behind a licence.
 * The log chart of the dashboard needs `logs.view`.
+* Any administration permission now lets a role into the admin area, where it sees only the screens its permissions open. `admin.access` ("See the admin dashboard") opens the dashboard. Every admin screen of your own must ask for its permission with `can:`, as before.
 
 ## December 2026: review fixes
 
