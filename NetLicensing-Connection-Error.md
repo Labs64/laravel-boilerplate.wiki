@@ -19,6 +19,8 @@ NetLicensing rejected the credentials, or they are missing.
 
 ## Solution
 
+`php artisan app:doctor --licensing` checks the settings and asks NetLicensing about them, and names what is wrong.
+
 1. Check these settings in `.env`. For `APIKEY` (recommended):
 
    ```dotenv
@@ -38,6 +40,8 @@ NetLicensing rejected the credentials, or they are missing.
 3. If you cached the configuration, run `php artisan config:cache` again.
 
 To try the application with the demo product, copy the `NETLICENSING_*` values from the current [`.env.example`](https://github.com/Labs64/laravel-boilerplate/blob/master/.env.example).
+
+To work without NetLicensing for now, set `NETLICENSING_DRIVER=fake`: the offline driver answers from `config/protection.php` with no network. It refuses to run in production. See [Membership plans](Membership-Plans-setup).
 
 Older installations may use names starting with `LABS64_NETLICENSING_`. Rename them to `NETLICENSING_`.
 
