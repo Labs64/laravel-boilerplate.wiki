@@ -9,6 +9,14 @@ npm ci && npm run build
 php artisan app:doctor
 ```
 
+## December 2026: refreshed pages and a repository badge
+
+No migration.
+
+* **Repository badge.** Signed-in pages show a link to the repository in `config/app.php` (`repository`) with its GitHub stars, asked from GitHub at most every six hours. Point `repository` at your own project, or set `REPOSITORY_BADGE=false` to hide it.
+* **Restore users** is now the **Deleted** tab of **Users** (`/admin/users?deleted=1`); the `admin.users.restore` page and its menu entry are gone. The restore action itself is unchanged.
+* The dashboard, Home, the account page, the sign-in pages, the admin screens and the error pages have a new layout. If you overrode one of their views, compare it with the new one. The admin **Membership** page names the connection in use (test mode, the shared demo product or your product) and lists the steps to connect your own.
+
 ## December 2026: your own NetLicensing product, plans with features
 
 - Only an API key connects to NetLicensing: remove `NETLICENSING_USERNAME`, `NETLICENSING_PASSWORD` and `NETLICENSING_SECURITY_MODE` from `.env`. The shop's return addresses and button texts come from the application, so `NETLICENSING_SHOP_SUCCESS_URL`, `NETLICENSING_SHOP_CANCEL_URL`, their `_TITLE` settings and `NETLICENSING_FAKE_SHOP_URL` are gone too.
