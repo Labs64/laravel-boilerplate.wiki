@@ -6,7 +6,6 @@ A page that needs a license shows an error such as:
 NetLicensing\RestException
 Missing parameter "apiKey"
   or
-Missing parameter "username" / "password"
   or
 Unsupported response status code 401: Unauthorized
 ```
@@ -21,19 +20,10 @@ NetLicensing rejected the credentials, or they are missing.
 
 `php artisan app:doctor --licensing` checks the settings and asks NetLicensing about them, and names what is wrong.
 
-1. Check these settings in `.env`. For `APIKEY` (recommended):
+1. Check the API key in `.env`. Laravel Boilerplate connects with an API key only (role Licensee, or Admin to also list plans):
 
    ```dotenv
-   NETLICENSING_SECURITY_MODE=APIKEY
    NETLICENSING_APIKEY=your-api-key
-   ```
-
-   For `BASIC_AUTH`:
-
-   ```dotenv
-   NETLICENSING_SECURITY_MODE=BASIC_AUTH
-   NETLICENSING_USERNAME=your-username
-   NETLICENSING_PASSWORD=your-password
    ```
 
 2. Get or check your API key in the [NetLicensing console](https://ui.netlicensing.io/#/settings).
@@ -51,7 +41,6 @@ Access stays blocked whenever the license check fails.
 
 | Message | Check |
 | --- | --- |
-| `Missing parameter "username"` although you use an API key | The spelling of `NETLICENSING_SECURITY_MODE`. Allowed values are `APIKEY` and `BASIC_AUTH` |
 | `Unsupported response status code 0` | The server can't reach NetLicensing: network, DNS, proxy or firewall |
 | `Unsupported response status code 403` | Whether your API key may perform the action. When creating a shop link, a return address that contains `localhost` or an IP address is also refused. Current versions send a local address through `localtest.me`, so [update](https://github.com/Labs64/laravel-boilerplate) if you see this on your own machine |
 | The shop's return link opens an error page on your machine | Your router blocks `localtest.me`. Add `127.0.0.1 localtest.me` to `/etc/hosts` |

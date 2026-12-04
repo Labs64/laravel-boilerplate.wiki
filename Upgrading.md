@@ -11,6 +11,8 @@ php artisan app:doctor
 
 ## December 2026: your own NetLicensing product, plans with features
 
+- Only an API key connects to NetLicensing: remove `NETLICENSING_USERNAME`, `NETLICENSING_PASSWORD` and `NETLICENSING_SECURITY_MODE` from `.env`. The shop's return addresses and button texts come from the application, so `NETLICENSING_SHOP_SUCCESS_URL`, `NETLICENSING_SHOP_CANCEL_URL`, their `_TITLE` settings and `NETLICENSING_FAKE_SHOP_URL` are gone too.
+
 No migration.
 
 * **No shared demo product.** `.env.example` no longer carries a NetLicensing API key or the `LB-DEMO` product. Your `.env` doesn't change; if it still uses `LB-DEMO`, the admin Membership page says so. Create your own product with [NetLicensing Setup](NetLicensing-Setup).

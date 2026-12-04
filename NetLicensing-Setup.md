@@ -123,7 +123,6 @@ The SKU numbers are what your code names in step 9. Users see them made readable
 - To let the membership page list your plans from NetLicensing, and `app:doctor` check the product and module, the key needs a role that may read them (for example Admin). Or list the plans by hand under `plans` in `config/protection.php` and keep the Licensee key.
 
 ```dotenv
-NETLICENSING_SECURITY_MODE=APIKEY
 NETLICENSING_APIKEY=your-key
 ```
 
@@ -213,7 +212,6 @@ Access stays blocked whenever the licence check fails; that is on purpose. `php 
 | Message | Check |
 | --- | --- |
 | `Missing parameter "apiKey"` | `NETLICENSING_APIKEY` in `.env`, then `php artisan config:clear` (or `config:cache` again) |
-| `Missing parameter "username"` although you use an API key | The spelling of `NETLICENSING_SECURITY_MODE`: `APIKEY` or `BASIC_AUTH` |
 | `Unsupported response status code 401` | The key: copy it again from **Settings → API keys** |
 | `Unsupported response status code 403` | The role of the key may not do this (step 7). Creating a shop link also refuses a return address with `localhost` or an IP address (step 10) |
 | `Unsupported response status code 0` | The server can't reach NetLicensing: network, DNS, proxy or firewall |
