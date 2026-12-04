@@ -39,7 +39,7 @@ NetLicensing rejected the credentials, or they are missing.
 2. Get or check your API key in the [NetLicensing console](https://ui.netlicensing.io/#/settings).
 3. If you cached the configuration, run `php artisan config:cache` again.
 
-To try the application with the demo product, copy the `NETLICENSING_*` values from the current [`.env.example`](https://github.com/Labs64/laravel-boilerplate/blob/master/.env.example).
+The shared demo product that `.env.example` used to carry (`LB-DEMO`) is no longer documented and may stop answering. Create your own: [NetLicensing Setup](NetLicensing-Setup).
 
 To work without NetLicensing for now, set `NETLICENSING_DRIVER=fake`: the offline driver answers from `config/protection.php` with no network. It refuses to run in production. See [Membership plans](Membership-Plans-setup).
 

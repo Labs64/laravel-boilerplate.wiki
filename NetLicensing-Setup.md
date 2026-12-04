@@ -17,7 +17,7 @@ Console steps checked against the NetLicensing console in December 2026. Names o
 
 - **Home** and the **account page** show each user their plan, its end date and, with a Pricing Table, what it includes.
 - A **Buy** or **Extend** button takes the user to the NetLicensing Shop and back.
-- **Areas** open only to users whose role grants them *and* whose plan includes them. A refusal says why: "the plan does not include Reports".
+- **Areas** open only to users whose role grants them *and* whose plan includes them. A refusal names the missing feature ("This area needs a plan that includes Reports"), highlights it on the plan card, offers **Upgrade to a plan with Reports** and a way back to Home.
 - **Administrators** see who has a valid plan under **Membership** and **Permissions**, and why each user may or may not open something on the user's page.
 - Administrators always pass (`protection.except_roles`), so test with a normal user.
 
@@ -33,7 +33,7 @@ NETLICENSING_FAKE_STATE=valid   # valid, invalid, expired or error
 
 Then `php artisan config:clear` and sign in as `demo.laravel@local.local` (password `demo`):
 
-- **Home** shows the plan and "Your plan includes": the features in `fake.features` of `config/protection.php` (`REPORTS` included, 5 `PROJECTS`).
+- **Home** shows the plan ("Sample plan") and what it includes: the features in `fake.features` of `config/protection.php` (Reports included, Projects up to 5). A whole number is a quota, `-1` unlimited; `true` or `false` turns a feature on or off.
 - `/member/example` opens. With `NETLICENSING_FAKE_STATE=expired` it sends you to the page that offers a plan.
 - Remove `REPORTS` from `fake.features` to see a feature refused (step 9).
 
@@ -113,7 +113,7 @@ For each plan, set the **Action URL** to the NetLicensing Shop, so that the plan
 NETLICENSING_PRICING_MODULE_NUMBER=MYAPP-PLANS
 ```
 
-The SKU numbers are what your code names in step 9. To show a friendlier name than `REPORTS`, add `"features.REPORTS": "Reports"` to `lang/en.json`.
+The SKU numbers are what your code names in step 9. Users see them made readable (`REPORTS` as "Reports", `API_CALLS` as "Api calls"); to choose the wording, add for example `"features.API_CALLS": "API calls"` to `lang/en.json`.
 
 ## 7. API key
 

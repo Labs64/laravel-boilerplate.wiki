@@ -9,6 +9,15 @@ npm ci && npm run build
 php artisan app:doctor
 ```
 
+## December 2026: your own NetLicensing product, plans with features
+
+No migration.
+
+* **No shared demo product.** `.env.example` no longer carries a NetLicensing API key or the `LB-DEMO` product. Your `.env` doesn't change; if it still uses `LB-DEMO`, the admin Membership page says so. Create your own product with [NetLicensing Setup](NetLicensing-Setup).
+* **Plans with features.** A permission can need one feature of a Pricing Table plan: `['protection.pricing.product_module_number', 'REPORTS']` under `entitlements` in `config/permissions.php`, with the new `NETLICENSING_PRICING_MODULE_NUMBER`. Routes take the feature as a third `protection` argument. Existing entitlements keep working.
+* **Test mode** (`NETLICENSING_DRIVER=fake`) simulates features from `fake.features` in `config/protection.php`, and works with empty module numbers.
+* `User::hasAccess()` takes an optional feature; a licensing driver of your own returns Pricing Table answers in NetLicensing's shape for features to work.
+
 ## December 2026: home page, areas and a shell for everyone
 
 Run `php artisan migrate`: it adds the `announcements` table and gives `announcements.view` to the default role.

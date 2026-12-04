@@ -12,54 +12,9 @@ Under `fake.users` in `config/protection.php` you can give single users their ow
 
 The offline driver refuses to run in production, and `php artisan app:doctor` fails there while it is set.
 
-## Try the demo product
-
-`.env.example` also holds the credentials of a demo product. Set `NETLICENSING_DRIVER=netlicensing` to ask NetLicensing with them, and open `/membership` as a user who isn't an administrator.
-
 ## Connect your own product
 
-You need a NetLicensing account. Sign up and manage products in the [NetLicensing console](https://ui.netlicensing.io).
-
-### 1. Create a product
-
-* Note its **number**. It goes into `NETLICENSING_PRODUCT_NUMBER`.
-* Switch on **licensee auto-create** (`licenseeAutoCreate`), so that a customer is created the first time a user is checked.
-
-The application identifies a user to NetLicensing by email address (licensee number) and name. You can change this under `defaults.licensee` in `config/protection.php`. New addresses are stored in lower case; addresses stored before that are left as they are, so existing licensees keep their number.
-
-### 2. Create a product module
-
-* Add it to your product.
-* Choose the **Subscription** licensing model.
-* Note its **number**. It goes into `NETLICENSING_PRODUCT_MODULE_NUMBER`.
-
-### 3. Create license templates
-
-Add one [TIMEVOLUME license template](https://netlicensing.io/wiki/license-template-services) per plan, with a period and a price. For example 1 week, 1 month and 1 year.
-
-* **Automatic**: every new customer gets a license from this template. With price 0 it works as a free trial, for example 1 day.
-* **Hidden**: the template is not offered for purchase in the NetLicensing Shop.
-
-### 4. Configure the application
-
-```dotenv
-NETLICENSING_DRIVER=netlicensing
-NETLICENSING_SECURITY_MODE=APIKEY
-NETLICENSING_APIKEY=your-api-key
-
-# only for NETLICENSING_SECURITY_MODE=BASIC_AUTH
-NETLICENSING_USERNAME=
-NETLICENSING_PASSWORD=
-
-NETLICENSING_PRODUCT_NUMBER=your-product-number
-NETLICENSING_PRODUCT_MODULE_NUMBER=your-module-number
-```
-
-You get an API key in the [console](https://ui.netlicensing.io/#/settings). See [NetLicensing security](https://netlicensing.io/wiki/security).
-
-Then run `php artisan app:doctor --licensing`: it asks NetLicensing whether it knows the key, the product and the module, and says in plain words what is wrong.
-
-The optional `NETLICENSING_SHOP_SUCCESS_URL`, `NETLICENSING_SHOP_CANCEL_URL` and matching `..._TITLE` settings control the return links of the shop.
+[NetLicensing Setup](NetLicensing-Setup) takes you step by step from a NetLicensing vendor account to your own product, a Subscription module, an optional Pricing Table module with features and quotas, and an API key. `.env.example` no longer carries a shared demo product.
 
 ## Protect a route
 
@@ -79,6 +34,14 @@ Route::get('reports/access-denied', [ReportController::class, 'denied'])
 ```
 
 Guests are sent to the login page. Users without a license are sent to the failed route, with `dest` and `product_module_number` in the query string.
+
+To require one feature of a Pricing Table plan, add it as a third argument; the refusal page then names it:
+
+```php
+->middleware('protection:'.config('protection.pricing.product_module_number').',protection.membership.failed,REPORTS');
+```
+
+For a permission (an area), list it under `entitlements` in `config/permissions.php` as `['protection.pricing.product_module_number', 'REPORTS']`. See [step 9 of NetLicensing Setup](NetLicensing-Setup#9-open-an-area-by-plan).
 
 ## Protect part of a page
 
