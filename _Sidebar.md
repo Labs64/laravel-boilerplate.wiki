@@ -8,5 +8,6 @@
 * Run it
   * [[Docker useful commands|Docker-useful-commands]]
   * [[Upgrading|Upgrading]]
+  * [[NetLicensing Setup|NetLicensing-Setup]]
 * Troubleshooting
   * [[NetLicensing connection error|NetLicensing-Connection-Error]]
